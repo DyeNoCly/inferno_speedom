@@ -1,0 +1,206 @@
+@font-face { font-family: 'Orbitron'; font-weight: 500; font-display: swap; src: url('fonts/orbitron-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Orbitron'; font-weight: 700; font-display: swap; src: url('fonts/orbitron-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Orbitron'; font-weight: 900; font-display: swap; src: url('fonts/orbitron-latin-900-normal.woff2') format('woff2'); }
+
+* {
+    user-select: none;
+    user-drag: none;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+body {
+    background-color: transparent !important;
+    font-family: 'Orbitron', Arial, sans-serif;
+}
+
+main {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    width: 760px;
+    height: 780px;
+    transform-origin: bottom right;
+}
+
+main::before,
+main::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+}
+
+main::before {
+    inset: 42px 18px 20px 18px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 48%, transparent 0 31%, rgba(255, 18, 5, .10) 42%, transparent 58%),
+        radial-gradient(circle, rgba(255, 24, 8, .30) 0 12%, rgba(100, 5, 4, .18) 43%, transparent 72%);
+    filter: blur(10px);
+    animation: auraPulse 2.8s ease-in-out infinite;
+}
+
+main::after {
+    inset: 70px 48px 54px 48px;
+    border: 1px solid rgba(255, 58, 20, .16);
+    border-radius: 50%;
+    box-shadow:
+        0 0 18px rgba(255, 31, 8, .22),
+        inset 0 0 28px rgba(70, 0, 0, .28),
+        0 0 54px rgba(120, 0, 0, .15);
+    animation: ominousPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes auraPulse {
+    0%, 100% { opacity: .45; transform: scale(.96); }
+    50% { opacity: 1; transform: scale(1.025); }
+}
+
+@keyframes ominousPulse {
+    0%, 100% { opacity: .38; filter: saturate(.85); }
+    50% { opacity: .92; filter: saturate(1.5); }
+}
+
+/* lapisan: statis (art), berdenyut (lava), api (flames), dinamis (live) */
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+#art { will-change: transform; transition: filter .6s ease; }
+#lava { animation: pulse 3.2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: .62; } 50% { opacity: 1; } }
+
+/* teks SVG */
+.num     { fill: #ffa14a; font-size: 24px; font-weight: 700; }
+.rpmLbl  { fill: #ff8a3a; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+.unit    { fill: #ffb066; font-size: 15px; font-weight: 700; letter-spacing: 3px; filter: drop-shadow(0 0 4px rgba(255, 90, 20, .8)); }
+.offTag  { fill: #ff2a14; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; opacity: 0; filter: drop-shadow(0 0 5px rgba(255, 40, 20, .9)); }
+.odo     { fill: #ffb066; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; filter: drop-shadow(0 0 3px rgba(255, 90, 20, .7)); }
+.gear    { fill: #ffd9a0; font-size: 26px; font-weight: 900; filter: drop-shadow(0 0 5px rgba(255, 60, 20, .95)); }
+.fuelPct { fill: #ffd9a0; font-size: 16px; font-weight: 900; filter: drop-shadow(0 0 3px rgba(255, 90, 20, .8)); }
+.fuelMark { fill: #ff9a3d; font-size: 9px; font-weight: 900; filter: drop-shadow(0 0 3px rgba(255, 90, 20, .8)); }
+.hpLbl   { fill: #ff8a3a; font-size: 9px; font-weight: 700; letter-spacing: 2px; }
+.hpVal   { fill: #ffd9a0; font-size: 14px; font-weight: 900; }
+.hidden  { display: none; }
+
+/* digit 7-segmen */
+.sg    { fill: #3a0d07; opacity: .7; }
+.sg.on { fill: url(#gDigit); opacity: 1; }
+
+/* bara RPM */
+#seg path { opacity: .13; }
+#seg path.on { opacity: 1; }
+
+/* mata tengkorak */
+.eye { fill: #ff4a1a; animation: eyes 2.4s ease-in-out infinite; }
+#eyeL, #eyeR {
+    rx: 7px;
+    ry: 5px;
+    fill: #ff1a08;
+    filter: drop-shadow(0 0 4px #ff1a08) drop-shadow(0 0 10px #ff5a18);
+}
+@keyframes eyes { 0%, 100% { opacity: .78; } 48% { opacity: 1; } }
+
+#ritualRing {
+    animation: ritualPulse 2.2s ease-in-out infinite;
+    transform-origin: 300px 300px;
+}
+@keyframes ritualPulse {
+    0%, 100% { opacity: .42; transform: rotate(-1deg) scale(.992); }
+    50% { opacity: .9; transform: rotate(1deg) scale(1.012); }
+}
+
+/* sein */
+.arrow    { fill: #6a2a16; transition: fill .15s; }
+.arrow.on { fill: #ffb02e; filter: drop-shadow(0 0 9px #ff6a14) drop-shadow(0 0 4px #fff0b0); animation: blink .7s steps(2) infinite; stroke: #ffe6a4; stroke-width: 1.2; }
+
+/* ikon status */
+.ico { fill: none; stroke: #7a3320; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s; }
+#headlights.low   { stroke: #ff7a2a; }
+#headlights.high  { stroke: #fff0c0; filter: drop-shadow(0 0 7px #ffd27a); }
+#seatbelts.ok     { stroke: #ffa14a; }
+#seatbelts.warn   { stroke: #ff2a14; animation: blink .8s steps(2) infinite; }
+#engineIcon.warn  { stroke: #ffb02e; }
+#engineIcon.crit  { stroke: #ff2a14; animation: blink .6s steps(2) infinite; }
+#engineIcon.ok    { stroke: #ff9a3d; filter: drop-shadow(0 0 6px #ff511a) drop-shadow(0 0 3px #ffd27a); }
+#engineIcon.off   { stroke: #32120d; filter: none; animation: none; }
+
+/* bensin hampir habis */
+#flask.low #fuelPct { fill: #ff4a1a; }
+#flask.low { animation: blink 1s steps(2) infinite; }
+
+/* api, percikan, asap */
+#fireGroup { opacity: var(--fire, .4); transition: opacity .5s ease; }
+.fl    { animation: flick .9s ease-in-out infinite alternate; transform-origin: 0 0; }
+@keyframes flick {
+    0%   { transform: scale(1, 1) skewX(0deg); }
+    30%  { transform: scale(.92, 1.14) skewX(5deg); }
+    60%  { transform: scale(1.06, .9) skewX(-4deg); }
+    100% { transform: scale(.96, 1.1) skewX(3deg); }
+}
+.spark { animation: rise 2.4s linear infinite; }
+@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-80px) translateX(14px); opacity: 0; } }
+.real-flame {
+    transform-origin: center bottom;
+    transform-box: fill-box;
+    filter: drop-shadow(0 0 7px rgba(255, 70, 18, .95)) drop-shadow(0 0 16px rgba(255, 35, 8, .55));
+    animation: realisticFlame .48s ease-in-out infinite alternate;
+}
+.real-core {
+    transform-origin: center bottom;
+    transform-box: fill-box;
+    filter: blur(.15px) drop-shadow(0 0 5px #fff1a0);
+    animation: realisticCore .36s ease-in-out infinite alternate-reverse;
+}
+.ember {
+    filter: drop-shadow(0 0 3px #ffba55);
+    animation: emberRise 1.8s linear infinite;
+}
+@keyframes realisticFlame {
+    0% { transform: scale(.92, .82) skewX(-5deg); opacity: .82; }
+    45% { transform: scale(1.05, 1.12) skewX(3deg); opacity: 1; }
+    100% { transform: scale(.88, 1.18) skewX(-2deg); opacity: .92; }
+}
+@keyframes realisticCore {
+    from { transform: scale(.78, .88) translateX(-1px); opacity: .7; }
+    to { transform: scale(1.12, 1.2) translateX(2px); opacity: 1; }
+}
+@keyframes emberRise {
+    0% { transform: translate(0, 8px) scale(.3); opacity: 0; }
+    18% { opacity: 1; }
+    100% { transform: translate(var(--drift, 10px), -96px) scale(.8); opacity: 0; }
+}
+.smoke { animation: drift 7s ease-in-out infinite alternate; }
+.smoke .s2 { animation: drift 5s ease-in-out infinite alternate-reverse; }
+@keyframes drift { from { transform: translate(0, 6px); opacity: .55; } to { transform: translate(8px, -14px); opacity: 1; } }
+
+@keyframes blink { 50% { opacity: .3; } }
+
+/* ---- mesin mati / hidup ---- */
+main.off #art { filter: brightness(.5) saturate(.6); }
+main.off #lava { animation: none; opacity: .16; }
+main.off #fireGroup { opacity: 0; }
+main.off #realisticFlames { opacity: 0; visibility: hidden; animation: none; }
+main.off .smoke { opacity: 0; }
+main.off .eye,
+main.off #eyeL,
+main.off #eyeR { fill: #2a0a06; filter: none; animation: none; opacity: 1; }
+main.off #flask { filter: brightness(.32) saturate(.35); }
+main.off #flask .fl { opacity: 0; animation: none; }
+main.off #hpIndicator { filter: brightness(.35) saturate(.3); }
+main.off #seatbelts { stroke: #32120d; filter: none; animation: none; }
+main.off #headlights { stroke: #32120d; filter: none; }
+main.off #gearArt { filter: brightness(.3) saturate(.25); }
+main.off #gear { fill: #4b3329; filter: none; }
+main.off #digits { opacity: .45; }
+main.off #unit { opacity: 0; }
+main.off .offTag { opacity: 1; animation: blinkSlow 1.4s steps(2) infinite; }
+main.shutdown { animation: powerDown .9s linear; }
+main.boot     { animation: powerUp .6s linear; }
+@keyframes powerDown { 0% { opacity: 1; } 8% { opacity: .25; } 16% { opacity: .95; } 28% { opacity: .2; } 42% { opacity: .8; } 56% { opacity: .3; } 75% { opacity: .65; } 100% { opacity: 1; } }
+@keyframes powerUp   { 0% { opacity: .25; } 15% { opacity: .9; } 30% { opacity: .3; } 50% { opacity: 1; } 65% { opacity: .6; } 100% { opacity: 1; } }
+@keyframes blinkSlow { 50% { opacity: .25; } }
+
+/* ---- redline ---- */
+main.hot #lava { animation-duration: .6s; }
